@@ -1,0 +1,52 @@
+.field {
+	position: relative;
+}
+
+.field__label {
+	position: absolute;
+	top: 50%;
+	left: 15px;
+	margin: -1px 0 0;
+	transform: translate(0, -50%);
+	font-size: 12px;
+}
+
+.field__input {
+	width: 100%;
+	padding: 10px 15px;
+	border-radius: 5px;
+	font-size: 12px;
+	border: none;
+	outline: none;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	color: var(--tg-theme-text-color, #fff);
+}
+
+.field--with-label .field__input {
+	padding-left: 80px;
+}
+
+.field__input:focus-within {
+	outline: 2px solid var(--accent);
+}
+
+.error>.field__input,
+.error>.field__input:focus-within {
+	outline: 2px solid #d50141;
+}
+
+.calc-filters__input .field__input {
+	background: var(--tg-theme-bg-color, #17212b);
+}
+
+.field__clear {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	padding: 0 11px;
+	color: inherit;
+	border: none;
+	background: transparent;
+}

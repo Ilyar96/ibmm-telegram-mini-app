@@ -1,0 +1,7 @@
+.spinner {
+	--spinner-size: 30px;
+	flex: 0 0 var(--spinner-size);
+	width: var(--spinner-size);
+	height: var(--spinner-size);
+	fill: var(--tg-theme-text-color, #fff);
+}

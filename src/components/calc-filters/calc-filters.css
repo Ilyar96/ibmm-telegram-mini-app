@@ -1,0 +1,40 @@
+.calc-filters {
+	display: grid;
+	gap: 10px;
+	margin: 10px 0 0;
+}
+
+.calc-filters__item {
+	padding: 15px 10px;
+	color: var(--tg-theme-text-color, #fff);
+	border-radius: 5px;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	gap: 10px;
+	transition: all 0.3s ease;
+}
+
+.calc-filters__tags {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 6px;
+}
+
+.calc-filters__title {
+	margin: 0 0 10px;
+	text-align: center;
+	font-size: 13px;
+}
+
+.calc-filters__coins {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 6px;
+}
+
+.calc-filters__plus-icon {
+	--plus-icon-size: 14px;
+	flex: 0 0 var(--plus-icon-size);
+	width: var(--plus-icon-size);
+	height: var(--plus-icon-size);
+	margin: 0 6px 0 0;
+}

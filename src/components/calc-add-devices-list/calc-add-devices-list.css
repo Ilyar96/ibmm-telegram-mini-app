@@ -1,0 +1,40 @@
+.calc-add-devices-list-modal .modal__content {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.calc-add-devices-list-wrapper {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.spinner-wrapper {
+	display: flex;
+	justify-content: center;
+}
+
+.calc-button {
+	margin-top: 16px;
+}
+
+.calc-add-devices-list {
+	display: grid;
+	gap: 12px;
+	max-height: calc(100vh - 204px);
+	overflow-y: auto;
+}
+
+.calc-add-devices-list,
+.calc-add-devices-list-error,
+.spinner-wrapper {
+	margin: 20px 0 0;
+}
+
+.calc-add-devices-list-footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: auto;
+}

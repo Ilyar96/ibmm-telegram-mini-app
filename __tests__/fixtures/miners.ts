@@ -1,0 +1,46 @@
+import {Miner} from '@/types/miner';
+
+export const mockMiners: Miner[] = [
+	{
+		algo: 'Scrypt',
+		coolingType: 'Воздушное',
+		formattedModelHashrate: '504 MH/s',
+		formattedPrice: '35 000',
+		id: 'antminer-l3-plus',
+		link: 'https://www.bitmain.com/',
+		manufacturer: 'Bitmain',
+		miningCoin: 'DOGE+LTC',
+		modelHashrate: 504000000,
+		modelName: 'Antminer L3+',
+		name: 'Antminer L3+ 504 MH/s',
+		powerConsumption: '800',
+		price: 35000,
+		priceUnit: '₽',
+		profitability: {
+			dailyElectricityCost: 96,
+			dailyProfit: -86.35542154431592,
+			dailyRevenue: 9.644578455684083,
+		},
+	},
+	{
+		algo: 'Scrypt',
+		coolingType: 'Воздушное',
+		formattedModelHashrate: '9.5 GH/s',
+		formattedPrice: '320 000',
+		id: 'antminer-l7',
+		link: 'https://www.bitmain.com/',
+		manufacturer: 'Bitmain',
+		miningCoin: 'DOGE+LTC',
+		modelHashrate: 9500000000,
+		modelName: 'Antminer L7',
+		name: 'Antminer L7 9.5 GH/s',
+		powerConsumption: '3425',
+		price: 320000,
+		priceUnit: '₽',
+		profitability: {
+			dailyElectricityCost: 411,
+			dailyProfit: -229.20735053770082,
+			dailyRevenue: 181.79264946229918,
+		},
+	},
+];

@@ -1,0 +1,87 @@
+name: Deploy client
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-client-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      NEXT_PUBLIC_MINERS_API_URL: ${{ vars.NEXT_PUBLIC_MINERS_API_URL }}
+      NEXT_PUBLIC_MOCK_BOT_SLUG: ${{ vars.NEXT_PUBLIC_MOCK_BOT_SLUG }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Validate deployment settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo "Invalid DEPLOY_HOST"; exit 1; }
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || { echo "Invalid DEPLOY_USER"; exit 1; }
+          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]] && (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 )) || { echo "Invalid DEPLOY_PORT"; exit 1; }
+          [[ "$DEPLOY_PATH" =~ ^/var/www(/[a-zA-Z0-9_-]+)+$ ]] || { echo "DEPLOY_PATH must be a dedicated directory under /var/www"; exit 1; }
+          node -e 'const u = new URL(process.env.NEXT_PUBLIC_MINERS_API_URL); if (u.protocol !== "https:" || u.username || u.password) throw new Error("NEXT_PUBLIC_MINERS_API_URL must be an HTTPS URL without credentials");'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build client
+        run: npm run build
+
+      - name: Prepare standalone deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .next/standalone/server.js
+          mkdir -p .next/standalone/.next
+          cp -a .next/static .next/standalone/.next/static
+          if [[ -d public ]]; then
+            cp -a public .next/standalone/public
+          fi
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$SSH_PRIVATE_KEY" && -n "$SSH_KNOWN_HOSTS" ]] || { echo "SSH secrets are required"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      - name: Publish client
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${DEPLOY_USER}@${DEPLOY_HOST}"
+          ssh_options=(-i ~/.ssh/deploy_key -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
+          ssh "${ssh_options[@]}" "$target" "test -d '$DEPLOY_PATH' && test \"\$(realpath -e '$DEPLOY_PATH')\" = '$DEPLOY_PATH' && test -f '$DEPLOY_PATH/.ibmm-client-deploy' && test -w '$DEPLOY_PATH'"
+          rsync -rlt --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delay-updates --delete-delay --exclude=/.ibmm-client-deploy \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $DEPLOY_PORT -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            .next/standalone/ "$target:$DEPLOY_PATH/"
+          ssh "${ssh_options[@]}" "$target" \
+            'set -eu; sudo -n systemctl restart ibmm-tg-app.service; systemctl is-active --quiet ibmm-tg-app.service; for attempt in $(seq 1 15); do if curl --fail --silent http://127.0.0.1:3002/ >/dev/null; then exit 0; fi; sleep 2; done; echo "Next.js health check failed" >&2; exit 1'

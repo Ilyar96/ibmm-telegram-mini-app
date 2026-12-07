@@ -1,0 +1,41 @@
+.telegram-auth-gate {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: 100vh;
+	padding: 24px;
+	text-align: center;
+}
+
+.telegram-auth-gate h1,
+.telegram-auth-gate p {
+	margin: 0;
+}
+
+.telegram-auth-gate__spinner {
+	--spinner-size: 40px;
+}
+
+.telegram-auth-gate__button {
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--tg-theme-button-color, #5288c1);
+	color: var(--tg-theme-button-text-color, #fff);
+}
+
+.telegram-auth-gate__button:disabled {
+	opacity: 0.6;
+}
+
+.telegram-auth-gate__link {
+	text-decoration: none;
+}
+
+.telegram-auth-gate__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}

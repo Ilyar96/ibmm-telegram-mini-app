@@ -1,0 +1,44 @@
+.cart {
+	margin: 15px 0 70px;
+}
+
+.cart__title {
+	margin: 0 15px 15px;
+	font-size: 24px;
+}
+
+.cart__total {
+	margin: 25px 15px 0;
+}
+
+.cart__total-item {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	font-size: 16px;
+}
+
+.cart__total-label {
+	opacity: 0.7;
+}
+
+.cart__total-value {
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.cart__empty {
+	margin: 0 15px;
+	font-size: 16px;
+}
+
+.cart__total-value--skeleton {
+	position: relative;
+	top: 4px;
+	width: 100px;
+	height: 22px;
+	background: var(--tg-theme-hint-color, #8ea2b6);
+	opacity: 0.25;
+	border-radius: 5px;
+	animation: cart-item-skeleton-pulse 1.5s ease-in-out infinite;
+}

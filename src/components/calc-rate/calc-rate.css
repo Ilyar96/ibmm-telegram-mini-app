@@ -1,0 +1,26 @@
+.calc-rate {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px 10px;
+	margin: 15px 0 0;
+	color: var(--tg-theme-text-color, #fff);
+	text-decoration: none;
+	font-size: 14px;
+	border-radius: 5px;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	gap: 10px;
+	transition: all 0.3s ease;
+}
+
+.calc-rate__item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.calc-rate__label {
+	font-weight: 700;
+}
+
+.calc-rate__value {}
