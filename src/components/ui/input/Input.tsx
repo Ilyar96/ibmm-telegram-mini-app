@@ -21,16 +21,18 @@ export const Input: FC<InputProps> = ({
 
 	return (
 		<div
+			data-testid="wrapper"
 			className={cn('field', className, {
 				'field--with-label': label,
 			})}
 		>
 			{label && (
-				<label className="field__label" htmlFor={label.id}>
+				<label data-testid="label" className="field__label" htmlFor={label.id}>
 					{label.text}
 				</label>
 			)}
 			<input
+				data-testid="input"
 				id={label?.id}
 				className="field__input"
 				style={{paddingLeft: label?.offset}}
@@ -39,7 +41,12 @@ export const Input: FC<InputProps> = ({
 				{...props}
 			/>
 			{isSearch && value && (
-				<button className="field__clear" type="button" onClick={onClear}>
+				<button
+					data-testid="button"
+					className="field__clear"
+					type="button"
+					onClick={onClear}
+				>
 					<CloseSvg width={14} height={14} />
 				</button>
 			)}
