@@ -1,0 +1,32 @@
+.order-info {
+	display: inline-grid;
+	justify-content: center;
+	gap: 8px;
+	padding: 50px 30px;
+	margin: 0 15px;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	border-radius: 10px;
+}
+
+.order-info__head {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.order-info__icon {}
+
+.order-info__text {
+	font-size: 16px;
+}
+
+.order-info__info {
+	font-size: 14px;
+	text-align: center;
+}
+
+.order-info__info a {
+	color: var(--tg-theme-button-color, #5288c1);
+	white-space: nowrap;
+}

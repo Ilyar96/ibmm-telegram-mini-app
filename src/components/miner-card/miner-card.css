@@ -1,0 +1,182 @@
+.miner {
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	padding: 10px;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	color: var(--tg-theme-text-color, #fff);
+	border-radius: 10px;
+}
+
+.miner__head {
+	position: relative;
+	height: 0;
+	padding-bottom: 70%;
+	border-radius: 8px 8px 0 0;
+	overflow: hidden;
+	background: #fff;
+}
+
+.miner__stickers {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+
+.miner__algo,
+.miner__cooling,
+.miner__power {
+	padding: 2px 5px;
+	border-radius: 5px;
+	font-size: 10px;
+
+}
+
+.miner__count {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 2;
+	padding: 5px 10px;
+	background: var(--tg-theme-bg-color, #17212b);
+	color: var(--tg-theme-text-color, #fff);
+	border-radius: 50%;
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.miner__count.show {
+	opacity: 1;
+	visibility: visible;
+}
+
+.miner__algo {
+	background: var(--accent);
+	color: white;
+}
+
+.miner__cooling {}
+
+.miner__power {
+	background: #0089ff;
+	color: white;
+}
+
+.miner__img {
+	position: absolute;
+	inset: 0;
+	bottom: 10px;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.miner__price {
+	z-index: 3;
+	width: 100%;
+	padding: 2px;
+	text-align: center;
+	font-weight: 400;
+	letter-spacing: 1px;
+	background: var(--tg-theme-bg-color, #17212b);
+	color: var(--tg-theme-secondary-text-color, #fff);
+	border-radius: 0 0 5px 5px;
+}
+
+.miner__name {
+	flex: 1;
+	padding: 10px 0;
+	text-align: center;
+}
+
+.miner__specs {
+	display: grid;
+	gap: 6px;
+	padding: 0 0 10px;
+	font-size: 12px;
+	line-height: 1.35;
+}
+
+.miner__spec {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 4px 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.miner__spec-label {
+	color: var(--tg-theme-hint-color, #8ea2b6);
+}
+
+.miner__spec-value {
+	text-align: right;
+	font-weight: 600;
+}
+
+.miner__quantity-btn--plus {}
+
+.miner__buy {}
+
+.miner__buy-btn {}
+
+.miner--skeleton {
+	gap: 10px;
+}
+
+.miner__skeleton-block {
+	background: var(--tg-theme-hint-color, #8ea2b6);
+	opacity: 0.25;
+	border-radius: 5px;
+	animation: miner-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.miner__skeleton-price {
+	height: 24px;
+}
+
+.miner__skeleton-name {
+	width: 80%;
+	height: 20px;
+	margin: 0 auto;
+}
+
+.miner__skeleton-specs {
+	display: grid;
+	gap: 12px;
+	flex: 1;
+	padding: 10px 0;
+}
+
+.miner__skeleton-spec {
+	display: flex;
+	justify-content: space-between;
+}
+
+.miner__skeleton-spec span {
+	width: 35%;
+	height: 12px;
+}
+
+.miner__skeleton-button {
+	height: 40px;
+}
+
+@keyframes miner-skeleton-pulse {
+	50% {
+		opacity: 0.12;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.miner__skeleton-block {
+		animation: none;
+	}
+}

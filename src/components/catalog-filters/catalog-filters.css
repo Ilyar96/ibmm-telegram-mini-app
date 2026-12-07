@@ -1,0 +1,14 @@
+.catalog-filters {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 10px;
+}
+
+.catalog-filters__select-wrapper {
+	position: relative;
+	z-index: 4;
+}
+
+.catalog-filters__select-wrapper--manufacturer {
+	z-index: 5;
+}

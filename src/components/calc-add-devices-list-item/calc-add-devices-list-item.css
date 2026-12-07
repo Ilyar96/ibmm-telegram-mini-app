@@ -1,0 +1,45 @@
+.calc-add-devices-list-item.calc-add-devices-list-item {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--tg-theme-hint-color, #6d7883);
+	border-radius: 8px;
+	background: var(--tg-theme-secondary-bg-color, #232e3c);
+	color: var(--tg-theme-text-color, #fff);
+	text-align: left;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.calc-add-devices-list-item.calc-add-devices-list-item--selected {
+	border-color: var(--tg-theme-button-color, #5288c1);
+	background: var(--tg-theme-button-color, #5288c1);
+	color: var(--tg-theme-button-text-color, #fafbff);
+}
+
+.calc-add-devices-list-item--selected:hover,
+.calc-add-devices-list-item--selected:active {
+	border-color: var(--tg-theme-button-color, #5288c1);
+	background: var(--tg-theme-button-color, #5288c1);
+	color: var(--tg-theme-button-text-color, #fafbff);
+}
+
+.calc-add-devices-list-item__indicator {
+	display: inline-flex;
+	flex: 0 0 24px;
+	width: 24px;
+	height: 24px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.calc-add-devices-list-item--selected .calc-add-devices-list-item__indicator {
+	border-color: transparent;
+	background: rgba(255, 255, 255, 0.2);
+}

@@ -1,0 +1,37 @@
+/*
+ * Единая точка подключения глобальных стилей приложения.
+ *
+ * Каскад зависит от порядка файлов: компоненты переопределяют стили ui-элементов
+ * одиночными классами (например, .cart-item__delete поверх .button), а globals.css
+ * идёт последним. При production-сборке Turbopack объединяет CSS, импортированный
+ * из разных модулей, в чанки и не сохраняет порядок импорта между ними, поэтому
+ * стили компонентов подключаются не из самих компонентов, а отсюда.
+ *
+ * Стили новых компонентов добавляются в этот список; стили страниц импортируются
+ * в page.tsx и загружаются после этого файла.
+ */
+@import '../components/nav/nav.css';
+@import '../components/header/header.css';
+@import '../components/ui/quantity/quantity.css';
+@import '../components/ui/button/button.css';
+@import '../components/ui/input/input.css';
+@import '../components/ui/radio/radio.css';
+@import '../components/ui/spinner/spinner.css';
+@import '../components/miner-card/miner-card.css';
+@import '../components/catalog-filters/catalog-filters.css';
+@import '../components/calc-rate/calc-rate.css';
+@import '../components/calc-filters/calc-filters.css';
+@import '../components/calc-add-devices-list/calc-add-devices-list.css';
+@import '../components/modal/modal.css';
+@import '../components/calc-add-devices-list-item/calc-add-devices-list-item.css';
+@import '../components/cart-item/cart-item.css';
+@import '../components/order-item/order-item.css';
+@import '../components/catalog/catalog.css';
+@import '../components/calc-miner-item/calc-miner-item.css';
+@import '../components/order-info/order-info.css';
+@import '../components/checkout-form/checkout-form.css';
+@import '../components/error-message/error-message.css';
+@import '../components/telegram-auth-gate/telegram-auth-gate.css';
+@import '../components/page-loader/page-loader.css';
+@import './not-found.css';
+@import './globals.css';

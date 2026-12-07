@@ -1,0 +1,17 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link [ref=e4] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e14]:
+      - generic [ref=e15]: IBMM Технологии
+      - generic [ref=e16]: "Клиент:"
+  - main [ref=e17]:
+    - navigation [ref=e18]:
+      - list [ref=e19]:
+        - listitem [ref=e20]:
+          - link "Магазин" [ref=e21] [cursor=pointer]:
+            - /url: /catalog
+        - listitem [ref=e26]:
+          - link "Калькулятор" [ref=e27] [cursor=pointer]:
+            - /url: /calc
+  - region "Notifications Alt+T"
