@@ -33,6 +33,7 @@ export const Option: FC<OptionProps> = props => {
 
 	return (
 		<div
+			data-testid="wrapper"
 			className="calc-radio"
 			key={value}
 			data-checked={isChecked}
@@ -40,6 +41,7 @@ export const Option: FC<OptionProps> = props => {
 			ref={optionRef}
 		>
 			<input
+				data-testid="input"
 				className="calc-radio__input"
 				type="radio"
 				name={groupName}
@@ -49,7 +51,11 @@ export const Option: FC<OptionProps> = props => {
 				onChange={handleChange}
 				tabIndex={-1}
 			/>
-			<label className="calc-radio__label" htmlFor={inputId}>
+			<label
+				data-testid="label"
+				className="calc-radio__label"
+				htmlFor={inputId}
+			>
 				{title}
 			</label>
 		</div>
