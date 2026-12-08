@@ -21,7 +21,10 @@ export const Quantity: FC<QuantityProps> = ({
 	const onChange = (e: ChangeEvent<HTMLInputElement>) =>
 		setValue?.(Number(e.target.value));
 	const commit = (input: HTMLInputElement, offset = 0) => {
-		const count = Math.min(maxValue ?? Infinity, normalizeCount(Number(input.value)) + offset);
+		const count = Math.min(
+			maxValue ?? Infinity,
+			normalizeCount(Number(input.value)) + offset,
+		);
 		const next = Math.max(1, count);
 		input.value = String(next);
 		if (next !== value) setValue?.(next);
@@ -38,6 +41,7 @@ export const Quantity: FC<QuantityProps> = ({
 
 	return (
 		<div
+			data-testid="wrapper"
 			className={cn(
 				'quantity',
 				{'quantity--without-input': isWithoutInput},
@@ -45,17 +49,23 @@ export const Quantity: FC<QuantityProps> = ({
 			)}
 		>
 			<button
+				data-testid="minus-button"
 				className="quantity__btn quantity__btn--minus"
-				onPointerDown={commitOnBlur ? event => event.preventDefault() : undefined}
+				onPointerDown={
+					commitOnBlur ? event => event.preventDefault() : undefined
+				}
 				onClick={() => changeBy(-1)}
 				type="button"
-				disabled={disabled || (!commitOnBlur && isBtnsDisabledStatus && value <= 1)}
+				disabled={
+					disabled || (!commitOnBlur && isBtnsDisabledStatus && value <= 1)
+				}
 			>
 				-
 			</button>
-			{!isWithoutInput && (
-				commitOnBlur ? (
+			{!isWithoutInput &&
+				(commitOnBlur ? (
 					<input
+						data-testid="uncontrolled-input"
 						key={value}
 						ref={inputRef}
 						defaultValue={value}
@@ -72,6 +82,7 @@ export const Quantity: FC<QuantityProps> = ({
 					/>
 				) : (
 					<input
+						data-testid="controlled-input"
 						value={value}
 						onChange={onChange}
 						className="quantity__input"
@@ -79,11 +90,13 @@ export const Quantity: FC<QuantityProps> = ({
 						inputMode="numeric"
 						disabled={disabled}
 					/>
-				)
-			)}
+				))}
 			<button
+				data-testid="plus-button"
 				className="quantity__btn quantity__btn--plus"
-				onPointerDown={commitOnBlur ? event => event.preventDefault() : undefined}
+				onPointerDown={
+					commitOnBlur ? event => event.preventDefault() : undefined
+				}
 				onClick={() => changeBy(1)}
 				type="button"
 				disabled={disabled}
