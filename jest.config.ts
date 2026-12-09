@@ -10,6 +10,8 @@ const config: Config = {
 
 	setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
 
+	testMatch: ['**/?(*.)+(spec|test).?([mc])[jt]s?(x)'],
+
 	moduleNameMapper: {
 		'^@/(.*)$': '<rootDir>/src/$1',
 		'^.+\\.(svg)$': '<rootDir>/__tests__/__mocks__/svgMock.tsx',
