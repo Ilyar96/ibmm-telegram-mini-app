@@ -2,6 +2,19 @@
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type CalculationInput = {
+  /** Комиссия в процентах от выручки: от 0 до 100. */
+  commissionPercent?: number | null | undefined;
+  /** Количество устройств: целое число от 1 до 10000. */
+  count?: number | null | undefined;
+  /** Период расчёта в днях: от 1 до 3650. */
+  days?: number | null | undefined;
+  /** Цена электричества в RUB/кВт⋅ч: от 0 до 100000; по умолчанию используется настройка сервера. */
+  electricityPrice?: number | null | undefined;
+  /** Идентификатор устройства из каталога. */
+  minerId: string | number;
+};
+
 export type MinersInput = {
   /** Точный символ монеты или сочетание монет без учёта регистра; пустая строка отключает фильтр. */
   coin?: string | null | undefined;
@@ -26,6 +39,19 @@ export type SortDirection =
   | 'ascending'
   | 'descending';
 
+export type SetCalculatorMinerMutationVariables = Exact<{
+  minerId: string | number;
+  quantity: number;
+}>;
+
+
+export type SetCalculatorMinerMutation = { setCalculatorMiner: Array<{ quantity: number, miner: { id: string } }> };
+
+export type ClearCalculatorMinersMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type ClearCalculatorMinersMutation = { clearCalculatorMiners: Array<{ quantity: number, miner: { id: string } }> };
+
 export type SetCartItemMutationVariables = Exact<{
   minerId: string | number;
   quantity: number;
@@ -41,6 +67,18 @@ export type SubmitOrderMutationVariables = Exact<{
 
 
 export type SubmitOrderMutation = { submitOrder: { name: string, phone: string } };
+
+export type CalculatorMinersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CalculatorMinersQuery = { calculatorMiners: Array<{ quantity: number, miner: { id: string, name: string, manufacturer: string, link: string, powerConsumption: string, coolingType: string, formattedPrice: string, price: number, priceUnit: string, miningCoin: string, modelHashrate: number, formattedModelHashrate: string, modelName: string, algo: string, profitability: { dailyElectricityCost: number, dailyProfit: number, dailyRevenue: number } } }> };
+
+export type CalculateQueryVariables = Exact<{
+  input: CalculationInput;
+}>;
+
+
+export type CalculateQuery = { calculate: { income: number, electricityCost: number, profit: number, minerId: string, count: number, days: number, rublePrice: number, dataUpdatedAt: string, stale: boolean, dailyCoinProfit: { single: number | null, ltc: number | null, doge: number | null } } | null };
 
 export type GetCartQueryVariables = Exact<{ [key: string]: never; }>;
 

@@ -1,6 +1,13 @@
-import {useIsMutating, useMutation, useQueries, useQuery, useQueryClient} from '@tanstack/react-query';
+import {
+	useIsMutating,
+	useMutation,
+	useQueries,
+	useQuery,
+	useQueryClient,
+} from '@tanstack/react-query';
 import {toast} from 'react-toastify';
-import {calculatorService, CalculationInput} from '@/services/calculator.service';
+import {calculatorService} from '@/services/calculator.service';
+import {CalculationInput} from '@/types/generated/graphql';
 
 const selectionKey = ['calculatorMiners'];
 const mutationKey = ['calculatorMiners', 'update'];
@@ -15,14 +22,18 @@ export function useCalculator() {
 		mutationKey,
 		scope: {id: 'calculator-selection'},
 		onSettled: () => queryClient.invalidateQueries({queryKey: selectionKey}),
-		onError: () => toast.error('Не удалось обновить выбор устройств калькулятора'),
+		onError: () =>
+			toast.error('Не удалось обновить выбор устройств калькулятора'),
 	};
 	const setMiner = useMutation({
 		...options,
 		mutationFn: ({minerId, quantity}: {minerId: string; quantity: number}) =>
 			calculatorService.setMiner(minerId, quantity),
 	});
-	const clearMiners = useMutation({...options, mutationFn: calculatorService.clearMiners});
+	const clearMiners = useMutation({
+		...options,
+		mutationFn: calculatorService.clearMiners,
+	});
 	const isUpdating = useIsMutating({mutationKey}) > 0;
 
 	return {minersQuery, setMiner, clearMiners, isUpdating};
