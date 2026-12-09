@@ -12,7 +12,7 @@ const config: Config = {
 
 	moduleNameMapper: {
 		'^@/(.*)$': '<rootDir>/src/$1',
-		'^.+\\.(svg)$': '<rootDir>/__mocks__/svgMock.tsx',
+		'^.+\\.(svg)$': '<rootDir>/__tests__/__mocks__/svgMock.tsx',
 	},
 
 	testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],

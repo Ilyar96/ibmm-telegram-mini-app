@@ -41,10 +41,15 @@ export const CalcAddDevicesList: FC<CalcAddDevicesListProps> = ({onClose}) => {
 			className="calc-add-devices-list-modal"
 		>
 			<div className="calc-add-devices-list-wrapper">
-				<Input value={search} onChange={onSearchChange} disabled={isError} />
+				<Input
+					data-testid="search-input"
+					value={search}
+					onChange={onSearchChange}
+					disabled={isError}
+				/>
 
 				{isLoading && (
-					<div className="spinner-wrapper">
+					<div data-testid="spinner" className="spinner-wrapper">
 						<Spinner />
 					</div>
 				)}
@@ -53,7 +58,11 @@ export const CalcAddDevicesList: FC<CalcAddDevicesListProps> = ({onClose}) => {
 					<div className="calc-add-devices-list">
 						{miners.length > 0 ? (
 							miners.map(miner => (
-								<CalcAddDevicesListItem key={miner.id} miner={miner} />
+								<CalcAddDevicesListItem
+									data-testid={miner.id}
+									key={miner.id}
+									miner={miner}
+								/>
 							))
 						) : (
 							<div>Устройства не найдены</div>
@@ -69,6 +78,7 @@ export const CalcAddDevicesList: FC<CalcAddDevicesListProps> = ({onClose}) => {
 
 				<div className="calc-add-devices-list-footer">
 					<Button
+						data-testid="next-button"
 						className="calc-button"
 						onClick={onNextClick}
 						disabled={isUpdating}
@@ -78,6 +88,7 @@ export const CalcAddDevicesList: FC<CalcAddDevicesListProps> = ({onClose}) => {
 						{isError ? 'Закрыть' : 'Далее'}
 					</Button>
 					<Button
+						data-testid="clear-button"
 						className="calc-button"
 						onClick={onClear}
 						disabled={isUpdating}

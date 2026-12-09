@@ -13,7 +13,9 @@ export const CalcAddDevicesListItem: FC<CalcAddDevicesListItemProps> = ({
 	miner,
 }) => {
 	const {minersQuery, setMiner, isUpdating} = useCalculator();
-	const isSelected = Boolean(minersQuery.data?.calculatorMiners.some(item => item.miner.id === miner.id));
+	const isSelected = Boolean(
+		minersQuery.data?.calculatorMiners.some(item => item.miner.id === miner.id),
+	);
 
 	const onClick = () => {
 		setMiner.mutate({minerId: miner.id, quantity: isSelected ? 0 : 1});
