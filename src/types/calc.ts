@@ -1,12 +1,7 @@
-import {CoinProfit} from './coins';
+import {CalculateQuery} from './generated/graphql';
 import {Miner} from './miner';
 
-export interface CalculationResult {
-	income: number;
-	electricityCost: number;
-	profit: number;
-	dailyCoinProfit: CoinProfit;
-}
+export type Calculation = NonNullable<NonNullable<CalculateQuery>['calculate']>;
 
 export interface CalculatorItem {
 	miner: Miner;

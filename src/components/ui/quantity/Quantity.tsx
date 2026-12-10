@@ -41,7 +41,7 @@ export const Quantity: FC<QuantityProps> = ({
 
 	return (
 		<div
-			data-testid="wrapper"
+			data-testid="quantity-wrapper"
 			className={cn(
 				'quantity',
 				{'quantity--without-input': isWithoutInput},
@@ -65,7 +65,7 @@ export const Quantity: FC<QuantityProps> = ({
 			{!isWithoutInput &&
 				(commitOnBlur ? (
 					<input
-						data-testid="uncontrolled-input"
+						data-testid="quantity-uncontrolled-input"
 						key={value}
 						ref={inputRef}
 						defaultValue={value}
@@ -82,7 +82,7 @@ export const Quantity: FC<QuantityProps> = ({
 					/>
 				) : (
 					<input
-						data-testid="controlled-input"
+						data-testid="quantity-controlled-input"
 						value={value}
 						onChange={onChange}
 						className="quantity__input"

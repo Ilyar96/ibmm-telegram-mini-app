@@ -1,4 +1,4 @@
-import {Calculation} from '@/services/calculator.service';
+import {Calculation} from '@/types/calc';
 import {Miner} from '@/types/miner';
 
 export interface CalcMinerItemProps {

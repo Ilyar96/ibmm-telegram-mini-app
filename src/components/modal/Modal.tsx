@@ -169,7 +169,7 @@ export const Modal: FC<ModalProps> = ({
 
 	return isMounted ? (
 		<Portal id={MODAL_CONTAINER_ID}>
-			<div className={modalClassName} ref={rootRef}>
+			<div data-testid="modal" className={modalClassName} ref={rootRef}>
 				<div
 					className={`modal__content${fullHeight ? ' modal__content--full-height' : ''}`}
 					ref={setContent}
@@ -179,6 +179,7 @@ export const Modal: FC<ModalProps> = ({
 					tabIndex={-1}
 				>
 					<button
+						data-testid="modal-close-button"
 						type="button"
 						className="modal__close"
 						aria-label="Закрыть"

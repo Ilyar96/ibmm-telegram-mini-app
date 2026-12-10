@@ -23,6 +23,7 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 	isResult,
 	calculation,
 }) => {
+	console.log('calculation: ', calculation);
 	const {name, manufacturer, modelName, formattedModelHashrate} = miner;
 	const [isModalActive, setModalActive] = useState(false);
 	const {setMiner, isUpdating} = useCalculator();
@@ -32,9 +33,14 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 		const quantity = Math.min(normalizeCount(newCount), 10000);
 		if (isUpdating || quantityPending.current || quantity === count) return;
 		quantityPending.current = true;
-		setMiner.mutate({minerId: miner.id, quantity}, {
-			onSettled: () => { quantityPending.current = false; },
-		});
+		setMiner.mutate(
+			{minerId: miner.id, quantity},
+			{
+				onSettled: () => {
+					quantityPending.current = false;
+				},
+			},
+		);
 	};
 
 	const handleModalOpen = () => {
@@ -50,9 +56,12 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 	};
 
 	const onDeleteConfirm = () => {
-		setMiner.mutate({minerId: miner.id, quantity: 0}, {
-			onSuccess: handleModalClose,
-		});
+		setMiner.mutate(
+			{minerId: miner.id, quantity: 0},
+			{
+				onSuccess: handleModalClose,
+			},
+		);
 	};
 
 	return (
@@ -64,6 +73,7 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 			>
 				<div className="calc-item__img">
 					<Image
+						data-testid="miner-image"
 						src={getMinerImageUrl(modelName)}
 						className="calc-item__img"
 						alt={name}
@@ -85,6 +95,7 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 
 							<div className="calc-item__bottom">
 								<Button
+									data-testid="delete-button"
 									className="calc-item__delete"
 									appearance="outlined"
 									onClick={onRemoveFromCart}
@@ -118,17 +129,22 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 									/>
 									<span>Награда:</span>
 								</div>
-								<div className="calc-item__right">
+								<div
+									data-testid="single-coin-profit-value"
+									className="calc-item__right"
+								>
 									{calculation.dailyCoinProfit.single != null ? (
 										`${formatNumber(calculation.dailyCoinProfit.single, 12)} ${miner.miningCoin}`
 									) : (
 										<>
-											<span>
-												{calculation.dailyCoinProfit.doge != null && `${formatNumber(calculation.dailyCoinProfit.doge, 12)} DOGE`}
+											<span data-testid="doge-coin-profit">
+												{calculation.dailyCoinProfit.doge != null &&
+													`${formatNumber(calculation.dailyCoinProfit.doge, 12)} DOGE`}
 											</span>
 											<br />
-											<span>
-												{calculation.dailyCoinProfit.ltc != null && `${formatNumber(calculation.dailyCoinProfit.ltc, 12)} LTC`}
+											<span data-testid="ltc-coin-profit">
+												{calculation.dailyCoinProfit.ltc != null &&
+													`${formatNumber(calculation.dailyCoinProfit.ltc, 12)} LTC`}
 											</span>
 										</>
 									)}
@@ -143,7 +159,10 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 									/>
 									<span>Стоимость эл-ва:</span>
 								</div>
-								<div className="calc-item__right">
+								<div
+									data-testid="electricityCost-value"
+									className="calc-item__right"
+								>
 									{formatNumber(calculation.electricityCost, 2)} {PRICE_UNIT}
 								</div>
 							</div>
@@ -156,7 +175,7 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 									/>
 									<span>Прибыль:</span>
 								</div>
-								<div className="calc-item__right">
+								<div data-testid="profit-value" className="calc-item__right">
 									{formatNumber(calculation.profit, 2)} {PRICE_UNIT}
 								</div>
 							</div>
@@ -165,10 +184,15 @@ export const CalcMinerItem: FC<CalcMinerItemProps> = ({
 				</div>
 			</div>
 			{isModalActive && (
-				<Modal title="Удалить товар" onClose={handleModalClose}>
+				<Modal title="Удалить товар?" onClose={handleModalClose}>
 					<div className="modal__text">{REMOVE_ITEM_FROM_CART_TEXT}</div>
 					<div className="modal__footer">
-						<Button className="modal__btn" onClick={onDeleteConfirm} disabled={isUpdating}>
+						<Button
+							data-testid="confirm-delete-button"
+							className="modal__btn"
+							onClick={onDeleteConfirm}
+							disabled={isUpdating}
+						>
 							Удалить
 						</Button>
 					</div>

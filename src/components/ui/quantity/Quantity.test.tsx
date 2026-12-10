@@ -27,9 +27,11 @@ describe('Quantity', () => {
 			render(<Quantity increase={increase} decrease={decrease} value={1} />);
 
 			expect(
-				screen.queryByTestId('uncontrolled-input'),
+				screen.queryByTestId('quantity-uncontrolled-input'),
 			).not.toBeInTheDocument();
-			expect(screen.queryByTestId('controlled-input')).toBeInTheDocument();
+			expect(
+				screen.queryByTestId('quantity-controlled-input'),
+			).toBeInTheDocument();
 		});
 
 		it('не отображает input при isWithoutInput', () => {
@@ -43,9 +45,11 @@ describe('Quantity', () => {
 			);
 
 			expect(
-				screen.queryByTestId('uncontrolled-input'),
+				screen.queryByTestId('quantity-uncontrolled-input'),
 			).not.toBeInTheDocument();
-			expect(screen.queryByTestId('controlled-input')).not.toBeInTheDocument();
+			expect(
+				screen.queryByTestId('quantity-controlled-input'),
+			).not.toBeInTheDocument();
 		});
 	});
 
@@ -53,7 +57,7 @@ describe('Quantity', () => {
 		it('добавляет базовый класс quantity', () => {
 			render(<Quantity increase={increase} decrease={decrease} value={1} />);
 
-			expect(screen.getByTestId('wrapper')).toHaveClass('quantity');
+			expect(screen.getByTestId('quantity-wrapper')).toHaveClass('quantity');
 		});
 
 		it('добавляет класс quantity--without-input', () => {
@@ -66,7 +70,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			expect(screen.getByTestId('wrapper')).toHaveClass(
+			expect(screen.getByTestId('quantity-wrapper')).toHaveClass(
 				'quantity',
 				'quantity--without-input',
 			);
@@ -82,7 +86,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			expect(screen.getByTestId('wrapper')).toHaveClass(
+			expect(screen.getByTestId('quantity-wrapper')).toHaveClass(
 				'quantity',
 				'custom-class',
 			);
@@ -93,7 +97,7 @@ describe('Quantity', () => {
 		it('отображает переданное значение', () => {
 			render(<Quantity increase={increase} decrease={decrease} value={1} />);
 
-			expect(screen.getByTestId('controlled-input')).toHaveValue(1);
+			expect(screen.getByTestId('quantity-controlled-input')).toHaveValue(1);
 		});
 
 		it('вызывает setValue с числовым значением при изменении input', async () => {
@@ -105,7 +109,7 @@ describe('Quantity', () => {
 					setValue={setValue}
 				/>,
 			);
-			const input = screen.getByTestId('controlled-input');
+			const input = screen.getByTestId('quantity-controlled-input');
 
 			expect(input).toHaveValue(1);
 
@@ -176,7 +180,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			expect(screen.getByTestId('controlled-input')).toBeDisabled();
+			expect(screen.getByTestId('quantity-controlled-input')).toBeDisabled();
 		});
 
 		it('блокирует кнопку уменьшения при value равном 1', () => {
@@ -205,7 +209,7 @@ describe('Quantity', () => {
 					commitOnBlur
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(1);
 
@@ -225,7 +229,7 @@ describe('Quantity', () => {
 					commitOnBlur
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(1);
 
@@ -247,7 +251,7 @@ describe('Quantity', () => {
 					commitOnBlur
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(1);
 
@@ -269,7 +273,7 @@ describe('Quantity', () => {
 					commitOnBlur
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(2);
 
@@ -292,7 +296,7 @@ describe('Quantity', () => {
 					maxValue={10}
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(1);
 
@@ -314,7 +318,7 @@ describe('Quantity', () => {
 					commitOnBlur
 				/>,
 			);
-			const input = screen.getByTestId('uncontrolled-input');
+			const input = screen.getByTestId('quantity-uncontrolled-input');
 
 			expect(input).toHaveValue(1);
 
