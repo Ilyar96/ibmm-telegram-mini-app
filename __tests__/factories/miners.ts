@@ -1,7 +1,15 @@
 import {useMiners} from '@/hooks/useMiners';
 import {mockMiners} from '../fixtures/miners';
+import {Miner} from '@/types/miner';
 
-export const createMinersResult = (overrides = {}) =>
+type MinersOverrides = {
+	mockMiners?: Miner[];
+	isError?: boolean;
+	isLoading?: boolean;
+	isSuccess?: boolean;
+};
+
+export const createMinersResult = (overrides: MinersOverrides = {}) =>
 	({
 		data: {
 			miners: {

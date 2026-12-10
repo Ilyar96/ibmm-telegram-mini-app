@@ -7,10 +7,7 @@ import {
 	getCalcElectricityPrice,
 	getCommissionPercent,
 } from '@/store/calc/selectors';
-import {
-	changeCommission,
-	changeElectricityPrice,
-} from '@/store/calc/calc';
+import {changeCommission, changeElectricityPrice} from '@/store/calc/calc';
 import PlusSvg from '@assets/plus.svg';
 import {CalcAddDevicesList} from '../calc-add-devices-list/CalcAddDevicesList';
 import {useCoins} from '@/hooks/useCoins';
@@ -40,20 +37,32 @@ export const CalcFilters: FC = () => {
 
 	return (
 		<div className="calc-filters">
-			<Button appearance="secondary" onClick={onAddDevicesClick} size="lg">
+			<Button
+				data-testid="add-button"
+				appearance="secondary"
+				onClick={onAddDevicesClick}
+				size="lg"
+			>
 				<PlusSvg className="calc-filters__plus-icon" />
 				<span>Добавить устройства</span>
 			</Button>
 			{isAddDevicesOpen && <CalcAddDevicesList onClose={onAddDevicesClose} />}
 			<div className="calc-filters__item">
 				<div className="calc-filters__title">Курс рубля (данные сервера)</div>
-				<div>{coins?.coins ? `${coins.coins.rublePrice} ₽ за USD${coins.coins.stale ? ' (сохранённые данные)' : ''}` : isCoinsError || coins ? 'Курс недоступен' : 'Загрузка...'}</div>
+				<div>
+					{coins?.coins
+						? `${coins.coins.rublePrice} ₽ за USD${coins.coins.stale ? ' (сохранённые данные)' : ''}`
+						: isCoinsError || coins
+							? 'Курс недоступен'
+							: 'Загрузка...'}
+				</div>
 			</div>
 			<div className="calc-filters__item">
 				<div className="calc-filters__title">
 					Цена на эл.энергию (₽/кВт ч.):
 				</div>
 				<Input
+					data-testid="electricity-input"
 					className="calc-filters__input"
 					value={electricityPrice}
 					onChange={onElectricityChange}
@@ -64,6 +73,7 @@ export const CalcFilters: FC = () => {
 			<div className="calc-filters__item">
 				<div className="calc-filters__title">Комиссия пула (%):</div>
 				<Input
+					data-testid="commission-input"
 					className="calc-filters__input"
 					value={commissionPercent}
 					onChange={onCommissionChange}
