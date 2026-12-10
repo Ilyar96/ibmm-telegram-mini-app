@@ -49,7 +49,7 @@ export const Quantity: FC<QuantityProps> = ({
 			)}
 		>
 			<button
-				data-testid="minus-button"
+				data-testid="quantity-minus-button"
 				className="quantity__btn quantity__btn--minus"
 				onPointerDown={
 					commitOnBlur ? event => event.preventDefault() : undefined
@@ -92,7 +92,7 @@ export const Quantity: FC<QuantityProps> = ({
 					/>
 				))}
 			<button
-				data-testid="plus-button"
+				data-testid="quantity-plus-button"
 				className="quantity__btn quantity__btn--plus"
 				onPointerDown={
 					commitOnBlur ? event => event.preventDefault() : undefined

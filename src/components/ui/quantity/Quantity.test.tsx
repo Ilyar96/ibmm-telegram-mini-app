@@ -19,8 +19,8 @@ describe('Quantity', () => {
 		it('отображает кнопки увеличения и уменьшения', () => {
 			render(<Quantity increase={increase} decrease={decrease} value={1} />);
 
-			expect(screen.getByTestId('plus-button')).toBeInTheDocument();
-			expect(screen.getByTestId('minus-button')).toBeInTheDocument();
+			expect(screen.getByTestId('quantity-plus-button')).toBeInTheDocument();
+			expect(screen.getByTestId('quantity-minus-button')).toBeInTheDocument();
 		});
 
 		it('отображает input по умолчанию', () => {
@@ -129,7 +129,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			await user.click(screen.getByTestId('plus-button'));
+			await user.click(screen.getByTestId('quantity-plus-button'));
 
 			expect(increase).toHaveBeenCalledTimes(1);
 			expect(decrease).not.toHaveBeenCalled();
@@ -145,7 +145,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			await user.click(screen.getByTestId('minus-button'));
+			await user.click(screen.getByTestId('quantity-minus-button'));
 
 			expect(decrease).toHaveBeenCalledTimes(1);
 			expect(increase).not.toHaveBeenCalled();
@@ -165,8 +165,8 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			expect(screen.getByTestId('plus-button')).toBeDisabled();
-			expect(screen.getByTestId('minus-button')).toBeDisabled();
+			expect(screen.getByTestId('quantity-plus-button')).toBeDisabled();
+			expect(screen.getByTestId('quantity-minus-button')).toBeDisabled();
 		});
 
 		it('блокирует input при disabled', () => {
@@ -194,7 +194,7 @@ describe('Quantity', () => {
 				/>,
 			);
 
-			expect(screen.getByTestId('minus-button')).toBeDisabled();
+			expect(screen.getByTestId('quantity-minus-button')).toBeDisabled();
 		});
 	});
 

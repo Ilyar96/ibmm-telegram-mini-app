@@ -72,13 +72,19 @@ export const CartItem: FC<CartItemProps> = ({miner, quantity: quantity}) => {
 						<div className="cart-item__label">Хэшрейт: </div>
 						<div className="cart-item__value">{formattedModelHashrate}</div>
 					</div>
-					<div className="cart-item__price">
-						{formatNumber(miner.price)} {priceUnit} /{' '}
-						{quantity === 1 ? '' : formatNumber(totalPrice)} {priceUnit}
+					<div data-testid="cart-item-price" className="cart-item__price">
+						{formatNumber(miner.price)} {priceUnit}
+						{quantity > 1 && (
+							<>
+								{' / '}
+								{formatNumber(totalPrice)} {priceUnit}
+							</>
+						)}
 					</div>
 
 					<div className="cart-item__bottom">
 						<Button
+							data-testid="delete-button"
 							className="cart-item__delete"
 							appearance="outlined"
 							onClick={onRemoveFromCart}
@@ -100,7 +106,11 @@ export const CartItem: FC<CartItemProps> = ({miner, quantity: quantity}) => {
 				<Modal title="Удалить товар" onClose={handleModalClose}>
 					<div className="modal__text">{REMOVE_ITEM_FROM_CART_TEXT}</div>
 					<div className="modal__footer">
-						<Button className="modal__btn" onClick={onDeleteConfirm}>
+						<Button
+							data-testid="confirm-delete-button"
+							className="modal__btn"
+							onClick={onDeleteConfirm}
+						>
 							Удалить
 						</Button>
 					</div>
